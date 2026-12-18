@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeverWinter November 2026 Revenue Report</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -18,62 +14,21 @@
             min-height: 100vh;
             padding: 40px 20px;
         }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 36px; color: #ff6b6b; margin-bottom: 10px; }
+        .subtitle { font-size: 18px; color: #ffa502; margin-bottom: 10px; }
+        .as-of { font-size: 14px; color: #888; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        h1 {
-            font-size: 36px;
-            color: #ff6b6b;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            font-size: 18px;
-            color: #ffa502;
-            margin-bottom: 10px;
-        }
-
-        .as-of {
-            font-size: 14px;
-            color: #888;
-        }
-
-        .critical-box {
-            background: rgba(255, 107, 107, 0.15);
-            border: 2px solid #ff6b6b;
+        .notice-box {
+            background: rgba(255, 165, 2, 0.12);
+            border: 2px solid #ffa502;
             border-radius: 8px;
-            padding: 24px;
+            padding: 20px 24px;
             margin-bottom: 30px;
         }
-
-        .critical-box h2 {
-            color: #ff6b6b;
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-
-        .critical-box p {
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 12px;
-        }
-
-        .critical-box .highlight {
-            background: rgba(255, 107, 107, 0.2);
-            padding: 12px 16px;
-            border-radius: 4px;
-            font-weight: 600;
-            color: #ff6b6b;
-            margin-top: 12px;
-        }
+        .notice-box h2 { color: #ffa502; font-size: 18px; margin-bottom: 10px; }
+        .notice-box p { font-size: 14px; line-height: 1.7; margin-bottom: 8px; color: #ddd; }
 
         .section {
             background: rgba(255, 255, 255, 0.05);
@@ -81,9 +36,7 @@
             border-radius: 8px;
             padding: 24px;
             margin-bottom: 24px;
-            backdrop-filter: blur(10px);
         }
-
         .section h2 {
             font-size: 20px;
             font-weight: 600;
@@ -92,81 +45,43 @@
             border-bottom: 2px solid rgba(82, 168, 236, 0.3);
             padding-bottom: 12px;
         }
+        .section p { font-size: 15px; line-height: 1.8; margin-bottom: 12px; }
+        .section p.small { font-size: 13px; color: #999; }
 
         .metric {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             padding: 12px;
             background: rgba(255, 255, 255, 0.02);
             border-radius: 4px;
             align-items: center;
         }
+        .metric-label { font-size: 14px; color: #aaa; }
+        .metric-value { font-size: 18px; font-weight: 700; text-align: right; }
+        .metric-note { grid-column: 1 / -1; font-size: 12px; color: #888; margin-top: -4px; line-height: 1.5; }
 
-        .metric-label {
-            font-size: 14px;
-            color: #aaa;
-        }
+        .good { color: #51cf66; }
+        .warn { color: #ffa502; }
+        .bad { color: #ff6b6b; }
 
-        .metric-value {
-            font-size: 18px;
-            font-weight: 700;
-            text-align: right;
-        }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+        th { text-align: left; color: #52a8ec; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 8px; }
+        td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        tr.total td { font-weight: 700; border-top: 1px solid rgba(255,255,255,0.25); }
+        td.note { font-size: 12px; color: #888; }
 
-        .target {
-            color: #ffa502;
-        }
-
-        .critical {
-            color: #ff6b6b;
-        }
-
-        .safe {
-            color: #51cf66;
-        }
-
-        .scenario {
-            background: rgba(255, 255, 255, 0.02);
-            border-left: 4px solid #ffa502;
-            padding: 16px;
-            margin-bottom: 12px;
-            border-radius: 4px;
-        }
-
-        .scenario-title {
-            font-weight: 600;
-            color: #ffa502;
-            margin-bottom: 8px;
-        }
-
-        .scenario-text {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #ccc;
-        }
-
-        .action-list {
-            list-style: none;
-        }
-
+        .action-list { list-style: none; }
         .action-list li {
-            padding: 12px 0;
-            padding-left: 28px;
+            padding: 10px 0 10px 28px;
             position: relative;
             font-size: 14px;
             line-height: 1.6;
             color: #ccc;
         }
-
-        .action-list li:before {
-            content: "→";
-            position: absolute;
-            left: 8px;
-            color: #52a8ec;
-            font-weight: 700;
-        }
+        .action-list li:before { content: "→"; position: absolute; left: 8px; color: #52a8ec; font-weight: 700; }
 
         .footer {
             text-align: center;
@@ -178,25 +93,22 @@
         }
 
         @media (prefers-color-scheme: light) {
-            body {
-                background: #f5f5f5;
-                color: #333;
-            }
-            .section {
-                background: #fff;
-                border-color: #ddd;
-            }
-            .critical-box {
-                background: rgba(255, 107, 107, 0.08);
-                border-color: #d63031;
-            }
-            h1 {
-                color: #d63031;
-            }
-            .section h2 {
-                color: #0066cc;
-                border-bottom-color: rgba(0, 102, 204, 0.2);
-            }
+            body { background: #f5f5f5; color: #333; }
+            .section { background: #fff; border-color: #ddd; }
+            .notice-box p { color: #444; }
+            .section p.small { color: #666; }
+            .action-list li { color: #444; }
+            h1 { color: #d63031; }
+            .section h2 { color: #0066cc; border-bottom-color: rgba(0, 102, 204, 0.2); }
+            .subtitle { color: #b36b00; }
+            .notice-box h2 { color: #b36b00; }
+            .good { color: #1e8e3e; }
+            .warn { color: #b36b00; }
+            .bad { color: #d63031; }
+            th { color: #0066cc; }
+            td { border-bottom-color: #eee; }
+            td.note { color: #666; }
+            tr.total td { border-top-color: #ccc; }
         }
     </style>
 </head>
@@ -204,161 +116,100 @@
     <div class="container">
         <header>
             <h1>November 2026 Revenue Report</h1>
-            <p class="subtitle">What Must Happen to Keep the Kingdom Solvent</p>
-            <p class="as-of">Report Date: October 30, 2026</p>
+            <p class="subtitle">The November event result, the closeout comparison, and the kingdom's cash position</p>
+            <p class="as-of">Treasury period: October 27 to November 25, 2026 | Prepared December 18, 2026</p>
         </header>
 
-        <div class="critical-box">
-            <h2>🚨 The Situation</h2>
-            <p>
-                As of October 26, the kingdom has <strong>$2,930.97 in unencumbered (operational) funds</strong>. 
-                At the current monthly burn rate of ~$213, this provides only <strong>13.8 months of operational runway</strong>.
-            </p>
-            <p>
-                However, the November event is committed to draw <strong>$6,200 in encumbered funds</strong>. If the event 
-                costs more than it generates in ticket sales, the kingdom will draw down unencumbered reserves to cover the shortfall.
-            </p>
-            <div class="highlight">
-                November is the deciding month. If the event generates strong revenue, the kingdom survives to 2027. 
-                If it underperforms, December goes negative.
+        <div class="notice-box">
+            <h2>Status: provisional</h2>
+            <p>The treasury report and the Fall 2026 closeout sheet disagree on the event result by <strong>$704.24</strong>. Until the Treasurer explains the difference, treat the event as a break-even-to-modest-surplus result, not a settled figure.</p>
+            <p>None of these figures has been checked against bank statements, which the Board has not provided. The Square total is a single figure with no transaction detail.</p>
+        </div>
+
+        <div class="section">
+            <h2>Event Result: Two Bases</h2>
+            <p>The treasury report shows a net event result of <strong class="good">+$472.41</strong>. The closeout sheet shows <strong class="good">+$1,176.65</strong>. The table below shows what each source records.</p>
+
+            <table>
+                <thead>
+                    <tr><th>Item</th><th class="num">Treasury report</th><th class="num">Closeout sheet</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Event revenue</td><td class="num">$5,703.87</td><td class="num">$6,630.00</td></tr>
+                    <tr><td>Event costs</td><td class="num">($5,231.46)</td><td class="num">($5,453.35)</td></tr>
+                    <tr class="total"><td>Net event result</td><td class="num">+$472.41</td><td class="num good">+$1,176.65</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>Revenue gap: $926.13.</strong> The closeout lists $4,640 in admissions, $1,960 in cabin lodging and $30 in donations. The treasury records one Square total of $5,703.87 across October and November. The closeout's cabin and gate cash cannot be matched to specific treasury deposits.</p>
+
+            <p><strong>Cost gap: $221.89 (closeout higher).</strong> Items recorded only in the closeout include Meat Market ($366.04) and Publix ($70.27) kitchen purchases, the autocrat ($28.37), Square fees ($218.63), and a $300 site deposit recorded in February 2025. Items recorded only in the treasury include insurance ($366), awards ($248.61 across October and November), fuel ($71.79), equipment ($61.12) and USPS postage ($13.90).</p>
+
+            <p class="small">Kitchen spending is $1,895.94 in the closeout against $1,459.63 in the November treasury lines, so the difference is the two purchases above, not an error in either total.</p>
+        </div>
+
+        <div class="section">
+            <h2>Cash and Funds: October 26 vs. November 25</h2>
+
+            <div class="metric">
+                <span class="metric-label">Cash in account</span>
+                <span class="metric-value">$20,030.97 → $19,836.75</span>
+                <span class="metric-note">Down $194.22: $5,266.31 of expenses against $5,072.09 of deposits.</span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-label">Encumbered for planned commitments</span>
+                <span class="metric-value">$17,100.00 → $10,500.00</span>
+                <span class="metric-note">The $6,200 November event encumbrance was released, and Crown Crucible fell from $4,000 to $3,600. Both need confirming with the Treasurer.</span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-label">Unencumbered funds</span>
+                <span class="metric-value good">$2,930.97 → $9,336.75</span>
+                <span class="metric-note">The $6,405.78 increase comes almost entirely from releasing the $6,600 in encumbrances. Cash itself fell $194.22.</span>
+            </div>
+
+            <div class="metric">
+                <span class="metric-label">Unencumbered after the $6,800 tax estimate</span>
+                <span class="metric-value warn">$2,536.75</span>
+                <span class="metric-note">The $6,800 is a working estimate carried in earlier figures. Its source and whether it is owed have not been verified.</span>
             </div>
         </div>
 
         <div class="section">
-            <h2>Current Position (October 26, 2026)</h2>
-            
+            <h2>Commitments Still Ahead</h2>
             <div class="metric">
-                <span class="metric-label">Unencumbered Cash</span>
-                <span class="metric-value critical">$2,930.97</span>
+                <span class="metric-label">February event encumbrance</span>
+                <span class="metric-value warn">$6,200.00</span>
+                <span class="metric-note">The January 2026 tab lists $5,000 for the February Winter Coronation. The October and November tabs list $6,200. The amount needs confirming.</span>
             </div>
-
             <div class="metric">
-                <span class="metric-label">Monthly Operational Burn</span>
-                <span class="metric-value target">$213.00</span>
+                <span class="metric-label">Crown Crucible</span>
+                <span class="metric-value">$3,600.00</span>
             </div>
-
             <div class="metric">
-                <span class="metric-label">Encumbered for November Event</span>
-                <span class="metric-value target">$6,200.00</span>
+                <span class="metric-label">Insurance</span>
+                <span class="metric-value">$700.00</span>
             </div>
-
-            <div class="metric">
-                <span class="metric-label">Current Ticket Pre-Sales (October)</span>
-                <span class="metric-value critical">$631.78</span>
-            </div>
+            <p style="margin-top: 16px;">The $9,336.75 of unencumbered funds already excludes these three commitments. Recurring overhead in November was $145.34: two storage charges ($64 and $53.64) and the WaiverSign subscription ($27.70). October had $83 of recurring overhead plus a one-time $19.33 lock purchase.</p>
         </div>
 
         <div class="section">
-            <h2>November Revenue Target</h2>
-
-            <p style="margin-bottom: 16px; font-size: 15px; line-height: 1.8;">
-                To stay solvent through December and avoid a crisis in January, November must generate at least 
-                <strong style="color: #ffa502; font-size: 18px;">$1,500 in total revenue</strong> (pre-registrations + gate sales).
-            </p>
-
-            <div class="metric">
-                <span class="metric-label">Minimum Revenue Target</span>
-                <span class="metric-value target">$1,500.00</span>
-            </div>
-
-            <div class="metric">
-                <span class="metric-label">Estimated Event Costs</span>
-                <span class="metric-value">$800.00</span>
-            </div>
-
-            <div class="metric">
-                <span class="metric-label">Expected Net from November</span>
-                <span class="metric-value safe">+$700.00</span>
-            </div>
-
-            <div class="metric">
-                <span class="metric-label">Unencumbered Balance After November</span>
-                <span class="metric-value safe">~$3,600.00</span>
-            </div>
-
-            <p style="margin-top: 16px; font-size: 14px; color: #aaa;">
-                This assumes the event generates $1,500 in revenue. Current pre-registrations are only $631.78. 
-                Gate sales must add $868+ to reach the target.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2>What If November Misses the Target?</h2>
-
-            <div class="scenario">
-                <div class="scenario-title">Scenario 1: November Generates Only $800 (Current Pace)</div>
-                <div class="scenario-text">
-                    If gate sales match pre-registration levels, the event generates no net. The kingdom spends $800 from 
-                    unencumbered reserves, leaving only $2,130.97 going into December. This triggers the crisis: operations 
-                    continue to burn $213/month, and by mid-January the kingdom hits $0 unencumbered cash.
-                </div>
-            </div>
-
-            <div class="scenario">
-                <div class="scenario-title">Scenario 2: November Generates Only $631 (Worst Case)</div>
-                <div class="scenario-text">
-                    If the event loses money (event costs exceed revenue), the kingdom must draw $6,200 from reserves to pay 
-                    for the committed event. This immediately takes unencumbered balance to NEGATIVE $3,269. The kingdom is 
-                    insolvent before the February event even happens.
-                </div>
-            </div>
-
-            <div class="scenario">
-                <div class="scenario-title">Scenario 3: November Generates $2,000+ (Recovery)</div>
-                <div class="scenario-text">
-                    If the event generates strong sales (3x current pre-registration rate), the kingdom builds back to $5,500+ 
-                    unencumbered. This provides runway through February and into Q1 2027, buying time to recover event attendance.
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>Critical Action Items for November</h2>
-
+            <h2>Open Items for the Board</h2>
             <ul class="action-list">
-                <li><strong>Marketing Push:</strong> Advertise November event aggressively. Current pre-sales ($631.78) suggest 
-                    weak awareness. Need gate sales 3-4x higher than pre-registrations.</li>
-                <li><strong>Ticket Price Analysis:</strong> Are current ticket prices optimal? Lower prices drive volume; higher 
-                    prices maximize per-ticket revenue. Test the math.</li>
-                <li><strong>Gate Day Logistics:</strong> Plan to capture walk-in/last-minute registrations. Most revenue typically 
-                    comes at the gate, not pre-sales.</li>
-                <li><strong>Backup Plan:</strong> If November looks weak by mid-month, decide now whether to scale event costs 
-                    down or cancel/reschedule February event to reduce risk.</li>
-                <li><strong>Finance Communication:</strong> Track actual November revenue daily. Don't wait until November 30 to 
-                    discover shortfall. Adjust operations in real-time if needed.</li>
+                <li><strong>Reconcile the event result:</strong> Ask the Treasurer to explain the $926.13 revenue gap and the $221.89 cost gap, and to confirm whether the $300 site deposit belongs in this event.</li>
+                <li><strong>Bank statements:</strong> Confirm the $19,836.75 cash balance against the bank. Nothing in this report has been verified that way.</li>
+                <li><strong>Square export:</strong> The $5,072.09 Square total needs a transaction-level export to confirm revenue and the 161 admissions the closeout records.</li>
+                <li><strong>Encumbrance changes:</strong> Confirm the $6,200 November encumbrance was closed out with the event, and why Crown Crucible fell to $3,600.</li>
+                <li><strong>February amount:</strong> Confirm whether the February commitment is $5,000 or $6,200.</li>
+                <li><strong>Tax estimate:</strong> Establish whether the $6,800 is owed, and from what filing record, before it is subtracted from any balance.</li>
+                <li><strong>December report:</strong> The December treasury report is not yet out. Its opening balance should be $19,836.75.</li>
             </ul>
         </div>
 
-        <div class="section">
-            <h2>December & Beyond</h2>
-
-            <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.8;">
-                <strong>If November hits $1,500+:</strong> December is safe. Continue planning the February event with confidence that there's unencumbered buffer.
-            </p>
-
-            <p style="margin-bottom: 16px; font-size: 14px; line-height: 1.8;">
-                <strong>If November misses $1,500:</strong> December becomes critical. Operational costs must be cut, February event must be scaled back, or external funding sought immediately.
-            </p>
-
-            <p style="font-size: 14px; line-height: 1.8;">
-                <strong>The February event ($6,200 encumbered)</strong> depends entirely on November's outcome. If November leaves 
-                the kingdom at minimal unencumbered balance, February event may not be affordable.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2>Bottom Line</h2>
-
-            <p style="font-size: 16px; line-height: 1.8; color: #ccc;">
-                <strong style="color: #ffa502;">November must generate $1,500 minimum</strong> to keep the kingdom on a sustainable path through Q1 2027. 
-                This requires gate sales to reach 3-4x current pre-registration levels. The Board needs a marketing plan and real-time tracking 
-                to make this happen. Waiting until November 30 to assess performance is too late—course corrections must start now.
-            </p>
-        </div>
-
         <div class="footer">
-            <p>NeverWinter BoD November Revenue Report | October 30, 2026</p>
-            <p>For Board Members & Leadership | Based on October 26, 2026 Treasury Report</p>
+            <p>NeverWinter BoD November 2026 Revenue Report | Treasury data to November 25, 2026 | Closeout sheet: Fall 2026</p>
+            <p>For Board Members & Leadership | Provisional. Not verified against bank statements.</p>
         </div>
     </div>
 </body>
