@@ -1,1 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeverWinter Kingdom Events</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0; min-height: 100vh; padding: 40px 20px; line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 36px; color: #52a8ec; margin-bottom: 10px; }
+        .subtitle { font-size: 18px; color: #ffa502; margin-bottom: 10px; }
+        .as-of { font-size: 14px; color: #888; }
+        .section {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px; padding: 24px; margin-bottom: 24px;
+        }
+        .section h2 {
+            font-size: 20px; margin-bottom: 16px; color: #52a8ec;
+            border-bottom: 2px solid rgba(82,168,236,0.3); padding-bottom: 12px;
+        }
+        .section p { font-size: 15px; margin-bottom: 12px; color: #ccc; }
+        .section p.small { font-size: 13px; color: #999; }
+        .summary-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 8px;
+        }
+        .stat {
+            background: rgba(255,255,255,0.03); border-radius: 6px; padding: 14px; text-align: center;
+        }
+        .stat-value { font-size: 22px; font-weight: 700; }
+        .stat-label { font-size: 13px; color: #aaa; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+        th { text-align: left; color: #52a8ec; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 8px; }
+        td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #ccc; }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        tr.total td { font-weight: 700; color: #e0e0e0; border-top: 1px solid rgba(255,255,255,0.25); }
+        .good { color: #51cf66; }
+        .warn { color: #ffa502; }
+        .muted { color: #888; }
+        .notice-box {
+            background: rgba(255,165,2,0.12); border: 2px solid #ffa502; border-radius: 8px;
+            padding: 18px 22px; margin-bottom: 24px; font-size: 14px; line-height: 1.7; color: #ddd;
+        }
+        .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #666; font-size: 12px; }
+        @media (prefers-color-scheme: light) {
+            body { background: #f5f5f5; color: #333; }
+            .section { background: #fff; border-color: #ddd; }
+            h1, .section h2, th { color: #0066cc; }
+            .section h2 { border-bottom-color: rgba(0,102,204,0.2); }
+            .subtitle { color: #b36b00; }
+            .section p, td { color: #444; }
+            .section p.small { color: #666; }
+            .stat { background: #f7f7f7; }
+            .stat-label { color: #666; }
+            td { border-bottom-color: #eee; }
+            tr.total td { color: #222; border-top-color: #ccc; }
+            .good { color: #1e8e3e; }
+            .warn { color: #b36b00; }
+            .muted { color: #666; }
+            .notice-box { background: rgba(0,102,204,0.06); border-color: #b36b00; color: #333; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kingdom Events</h1>
+            <p class="subtitle">Event results and commitments for the NeverWinter Kingdom</p>
+            <p class="as-of">Last updated: December 18, 2026 | Results from event closeouts and the reconciled treasury workbook</p>
+        </header>
 
+        <div class="notice-box">
+            Figures come from the event closeout sheets and the treasury workbook. Neither has been checked against bank statements. The Fall 2026 closeout and the November treasury report do not match line by line. See the reconciliation below.
+        </div>
+
+        <div class="section">
+            <h2>Summary</h2>
+            <div class="summary-grid">
+                <div class="stat"><div class="stat-value good">+$1,176.65</div><div class="stat-label">Fall 2026 Midreign profit (closeout)</div></div>
+                <div class="stat"><div class="stat-value good">+$801.35</div><div class="stat-label">Summer 2026 Coronation net (ledger)</div></div>
+                <div class="stat"><div class="stat-value">161 / 192</div><div class="stat-label">Attendance: Midreign / Coronation</div></div>
+                <div class="stat"><div class="stat-value warn">$10,500</div><div class="stat-label">Currently encumbered for upcoming items</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Fall 2026 Midreign: Feast of Wishing Stars (Nov 13–15)</h2>
+            <p>Held at Camp Kiwanis, Silver Springs, FL, with <strong>161 admissions</strong>. Income was $6,630.00 and expenses were $5,453.35, for a <strong class="good">profit of $1,176.65</strong>. Expenses came in $606.65 under the $6,060 budget.</p>
+
+            <table>
+                <thead><tr><th>Income</th><th class="num">Actual</th><th class="num">Budget</th></tr></thead>
+                <tbody>
+                    <tr><td>Admissions (161)</td><td class="num">$4,640.00</td><td class="num">—</td></tr>
+                    <tr><td>Cabins and lodging</td><td class="num">$1,960.00</td><td class="num">$2,150.00</td></tr>
+                    <tr><td>Donations</td><td class="num">$30.00</td><td class="num">—</td></tr>
+                    <tr class="total"><td>Total income</td><td class="num">$6,630.00</td><td class="num"></td></tr>
+                </tbody>
+            </table>
+
+            <table>
+                <thead><tr><th>Expenses</th><th class="num">Actual</th><th class="num">Budget</th></tr></thead>
+                <tbody>
+                    <tr><td>Site deposit ($300) and site fee ($2,860)</td><td class="num">$3,160.00</td><td class="num">$3,160.00</td></tr>
+                    <tr><td>Kitchen (food, supplies, travelers and meals)</td><td class="num">$1,895.94</td><td class="num">$1,850.00</td></tr>
+                    <tr><td>Tavern (no spend recorded)</td><td class="num">$0.00</td><td class="num">$300.00</td></tr>
+                    <tr><td>Cabins</td><td class="num">$150.41</td><td class="num">$200.00</td></tr>
+                    <tr><td>Autocrat and trash bags</td><td class="num">$28.37</td><td class="num">$100.00</td></tr>
+                    <tr><td>Class (no spend recorded)</td><td class="num">$0.00</td><td class="num">$200.00</td></tr>
+                    <tr><td>Gate prizes and favors (no spend recorded)</td><td class="num">$0.00</td><td class="num">$250.00</td></tr>
+                    <tr><td>Square fees</td><td class="num">$218.63</td><td class="num">—</td></tr>
+                    <tr class="total"><td>Total expenses</td><td class="num">$5,453.35</td><td class="num">$6,060.00</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>Admissions by type:</strong> 90 full prepay ($2,700), 29 full at gate ($1,015), 23 day at gate ($575), 3 ages 9–13 prepay ($30), 2 ages 9–13 at gate ($30), 1 day ages 9–13 ($15), 1 child 8 and under (free), and 11 crat tickets ($275), plus 1 monarchy (free).</p>
+            <p><strong>Payment channels:</strong> 32 gate card transactions totaled $950; 113 prepay transactions totaled $3,180.</p>
+            <p><strong>Lodging:</strong> dorms $1,010, medical cabin $250, two cabins $300, two apartments $400. Lodging came in $190 under the $2,150 budget.</p>
+            <p><strong>Tavern:</strong> no income or cash count is recorded, so tavern results are not included.</p>
+        </div>
+
+        <div class="section">
+            <h2>Reconciliation: Closeout vs. Treasury Report</h2>
+            <table>
+                <thead><tr><th>Item</th><th class="num">Closeout</th><th class="num">Treasury</th><th class="num">Difference</th></tr></thead>
+                <tbody>
+                    <tr><td>Event income</td><td class="num">$6,630.00</td><td class="num">$5,703.87</td><td class="num">$926.13</td></tr>
+                    <tr><td>Event expenses</td><td class="num">$5,453.35</td><td class="num">$5,231.46</td><td class="num">$221.89</td></tr>
+                    <tr class="total"><td>Net result</td><td class="num">$1,176.65</td><td class="num">$472.41</td><td class="num">$704.24</td></tr>
+                </tbody>
+            </table>
+            <p class="small"><strong>Costs only in the closeout:</strong> kitchen purchases from Meat Market ($366.04) and Publix ($70.27), autocrat ($28.37), Square fees ($218.63), and the $300 site deposit, which the treasury recorded in February 2025. <strong>Costs only in the treasury:</strong> insurance ($366), awards ($248.61 across October and November), fuel ($71.79), equipment ($61.12) and USPS postage ($13.90).</p>
+            <p class="small">The closeout's $926.13 income surplus is mostly cabin lodging ($1,960) and gate cash, which the treasury's single Square deposit does not separate. Until a transaction-level Square export is available, the two records cannot be matched.</p>
+        </div>
+
+        <div class="section">
+            <h2>Summer 2026 Coronation: Sanguine Serenade (Aug 21–23)</h2>
+            <p>Per the treasury ledger closeout: <strong>192 attendance</strong>, income $6,705.00, expenses $5,903.65, and net <strong class="good">$801.35</strong>.</p>
+            <p class="small">The August 2026 treasury report has no itemized income or expenses, so this event is not in the workbook's August tab. The August balance rose $610.29, which is $191.06 less than the ledger net.</p>
+        </div>
+
+        <div class="section">
+            <h2>Upcoming Commitments</h2>
+            <p><strong>February event (Winter Coronation):</strong> <span class="warn">$6,200 encumbered</span> per the October and November treasury tabs. The January 2026 tab lists $5,000 for the same event. The workbook labels it as a 2026 event, but it is still encumbered in December 2026, so the date needs confirming.</p>
+            <p><strong>Crown Crucible:</strong> $3,600 encumbered, down from $4,000 on the October report. The reason for the change is not recorded.</p>
+            <p><strong>Insurance:</strong> $700 encumbered.</p>
+            <p class="small">Total encumbered: $10,500, as of the November 25, 2026 report.</p>
+        </div>
+
+        <div class="footer">
+            <p>NeverWinter BoD Kingdom Events | Closeout sheets and treasury workbook (Dec 8, 2026) | Not verified against bank statements</p>
+        </div>
+    </div>
+</body>
+</html>
